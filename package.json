@@ -1,10 +1,11 @@
 {
-  "name": "civicshield-workspace-root",
+  "name": "civicshield-root",
   "version": "1.0.0",
-  "description": "CivicShield Workspace Root",
+  "description": "CivicShield root runner",
+  "main": "start-all.js",
   "scripts": {
-    "start": "npm start --prefix \"Project Civicshield\"",
-    "dev": "npm run dev --prefix \"Project Civicshield\"",
-    "seed": "npm run seed --prefix \"Project Civicshield\""
+    "start": "node start-all.js",
+    "dev": "node start-all.js",
+    "seed": "npm run seed --prefix backend"
   }
 }

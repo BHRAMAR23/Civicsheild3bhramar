@@ -1,23 +1,17 @@
-# Dependency directories
+# Node modules
 node_modules/
-**/node_modules/
+backend/node_modules/
+frontend/node_modules/
 
-# Local database folders
-mongodb_data/
-mongodb_data_corrupted/
-
-# Environment variables (private keys)
+# Environment files
 .env
-**/.env
+backend/.env
+frontend/.env
 
-# Build outputs
-dist/
-**/dist/
+# Logs
+logs/
+*.log
 
-# Large local zip files
-CivicShield_final.zip
-
-# System/IDE files
-.vscode/
+# OS files
 .DS_Store
 Thumbs.db
