@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicShield Frontend Presentation Guide & Viva Q&A</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #0f766e;
+      --text: #1f2937;
+      --bg: #ffffff;
+      --card-bg: #f9fafb;
+      --border: #e5e7eb;
+      --code-bg: #f3f4f6;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 40px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 2.2rem;
+      margin: 0 0 10px 0;
+    }
+
+    .subtitle {
+      color: var(--secondary);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      color: var(--secondary);
+      font-size: 1.2rem;
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+
+    p, li {
+      font-size: 1rem;
+      color: #374151;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: var(--code-bg);
+      color: #b91c1c;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    pre {
+      background-color: #1f2937;
+      color: #f9fafb;
+      padding: 15px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      margin: 20px 0;
+    }
+
+    pre code {
+      color: inherit;
+      background: none;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .qa-box {
+      background-color: var(--card-bg);
+      border-left: 4px solid var(--primary);
+      padding: 15px 20px;
+      margin-bottom: 25px;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .qa-box strong {
+      color: var(--primary);
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .alert {
+      background-color: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .alert-title {
+      font-weight: bold;
+      color: #1e40af;
+      margin-bottom: 5px;
+    }
+
+    .print-btn {
+      display: block;
+      width: 200px;
+      margin: 30px auto;
+      padding: 12px 24px;
+      background-color: var(--primary);
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 4px 6px rgba(30, 58, 138, 0.25);
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+
+    .print-btn:hover {
+      background-color: #1e40af;
+    }
+
+    @media print {
+      body {
+        background-color: white;
+      }
+      .page {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+      .print-btn {
+        display: none;
+      }
+      h2, h3, .qa-box {
+        break-inside: avoid;
+      }
+      .section-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn" onclick="window.print()">🖨️ Save as PDF / Print</button>
+
+  <div class="page">
+    <header>
+      <h1>🛡️ CivicShield</h1>
+      <div class="subtitle">Frontend Presentation Guide & Viva Q&A</div>
+      <p style="margin: 10px 0 0 0; color: #6b7280; font-size: 0.9rem;">MCA Final Year Project Presentation Handbook</p>
+    </header>
+
+    <h2>1. Frontend Architecture & Tech Stack</h2>
+    <p>CivicShield's user interface is designed as a modern, high-performance Single Page Application (SPA). It uses the following stack:</p>
+    <ul>
+      <li><strong>React 18:</strong> Leveraged for component-based rendering, virtual DOM state synchronization, and modular structure.</li>
+      <li><strong>Vite:</strong> Serves as the build tool to handle hot module reloading (HMR) and produce optimized production code bundles.</li>
+      <li><strong>Tailwind CSS & DaisyUI:</strong> Powering the visual layout. DaisyUI supplies the pre-styled glassmorphic component layouts, high-contrast inputs, and professional dark-theme palettes.</li>
+      <li><strong>React Context API:</strong> Manages global authentication, user session persistence, and loading overlays across components.</li>
+      <li><strong>React Router DOM v6:</strong> Enables client-side declarative routing, path parameters, and protection guards.</li>
+      <li><strong>Recharts:</strong> A responsive chart library used to compile reports, case status rates, and categories in administrative analytics dashboards.</li>
+      <li><strong>Axios:</strong> The HTTP client configured with interceptors to handle automatic JWT headers and auth fallbacks.</li>
+    </ul>
+
+    <div class="section-break"></div>
+
+    <h2>2. App Layout & Route Hierarchy</h2>
+    <p>Routes are organized under <code>App.jsx</code> and separated into public paths and protected role paths using role-based routing guards:</p>
+
+    <h3>A. Public Routes (No Authentication Required)</h3>
+    <ul>
+      <li><strong>Landing Page (<code>/</code>):</strong> Introduction screen explaining whistleblower protection, platform features, and workflow directions.</li>
+      <li><strong>Report Portal (<code>/report</code>):</strong> Whistleblower interface.
+        <ul>
+          <li><em>AI Ethics Advisor Tab:</em> A secure chat page letting users consult the chatbot to match concerns with policies.</li>
+          <li><em>Submit Report Tab:</em> An encrypted form for title, content, department, incident date, files, and an optional secret phrase (used to track reports anonymously).</li>
+        </ul>
+      </li>
+      <li><strong>Track Report (<code>/track</code>):</strong> Timeline tracking page where the anonymous reporter enters their Tracking ID and secret phrase to see the status, AI summary, and chat directly with investigators.</li>
+    </ul>
+
+    <h3>B. Protected Dashboard Routes</h3>
+    <ul>
+      <li><strong>SuperAdmin (<code>/superadmin</code>):</strong> Multi-tenant management, organization creation/suspension, global audit logging.</li>
+      <li><strong>OrgAdmin & Investigator (<code>/orgadmin</code>):</strong> Case triaging, database dashboard stats, policy definition, investigator assignment, and chat messaging.</li>
+      <li><strong>Reporter (<code>/reporter</code>):</strong> Panel for registered whistleblowers to manage and review their submitted cases.</li>
+    </ul>
+
+    <div class="section-break"></div>
+
+    <h2>3. Key Technical Frontend Implementation Patterns</h2>
+
+    <h3>Global Authentication Guard</h3>
+    <p>Session token security is handled in <code>AuthContext.jsx</code> and enforced via <code>ProtectedRoute.jsx</code>. The route wrapper checks if the user session has the role required for the route before rendering the layout.</p>
+
+    <h3>Axios Interceptor for Secure API Transactions</h3>
+    <p>Tokens are automatically attached to outgoing HTTP requests. If a request returns a <code>401 Unauthorized</code> (token invalid or expired), the interceptor catches it, clears the local storage, and redirects the client back to the login screen:</p>
+    <pre><code>// frontend/src/api/axios.js
+api.interceptors.request.use(cfg => {
+  const token = localStorage.getItem('cs_token');
+  if (token) cfg.headers.Authorization = `Bearer ${token}`;
+  return cfg;
+});</code></pre>
+
+    <div class="section-break"></div>
+
+    <h2>4. Potential External Viva Q&A</h2>
+
+    <div class="qa-box">
+      <strong>Q1: How does your frontend protect whistleblower anonymity?</strong>
+      <span>Anonymity is maintained by allowing whistleblowers to submit reports and chat with investigators without logging in or registering. No identifying network data (like IP addresses) is sent or recorded. Uploaded evidence files are processed on the backend to strip metadata like GPS coordinates or camera device tags.</span>
+    </div>
+
+    <div class="qa-box">
+      <strong>Q2: How does the anonymous tracking system work without an account?</strong>
+      <span>When a whistleblower submits a report, they optionally define a "Secret Phrase". The frontend sends this to the backend where it is cryptographically hashed (SHA-256) and saved. To track status or send messages, the whistleblower enters the secret phrase. The backend hashes it and matches it against the database hash to grant temporary read/write access to that report's page.</span>
+    </div>
+
+    <div class="qa-box">
+      <strong>Q3: How is Role-Based Access Control (RBAC) enforced on the frontend?</strong>
+      <span>We wrap dashboard routes inside a custom <code>ProtectedRoute</code> component. This checks the user's role in the Context state (synced with the verified JWT payload). If a user tries to access a restricted path (e.g. a Reporter loading <code>/superadmin</code>), they are immediately redirected back to their default dashboard.</span>
+    </div>
+
+    <div class="qa-box">
+      <strong>Q4: How does the AI chatbot know about specific organization policies?</strong>
+      <span>When the user selects their organization, the frontend fetches its active policies. When a message is sent, the frontend bundles the active policies, the current message, and the chat history, and POSTs them to the chat route. The backend feeds the specific policies directly into the LLM system prompt, allowing the AI to guide the user dynamically based on their specific employer's policies.</span>
+    </div>
+
+    <div class="qa-box">
+      <strong>Q5: Storing JWT tokens in localStorage has XSS risks. How do you mitigate this?</strong>
+      <span>We implement strict XSS mitigations including HTML output sanitization, Content Security Policies (CSP) to restrict unauthorized scripts, and server-side security headers (via Helmet) to prevent data injection vulnerabilities.</span>
+    </div>
+
+    <div class="qa-box">
+      <strong>Q6: What happens if the Gemini/DeepSeek API is offline or key quota runs out?</strong>
+      <span>The backend catches the API error and falls back to a rule-based mock ethics advisor seamlessly. The frontend renders the mock advisor responses without breaking the interface or crashing, maintaining a smooth user experience.</span>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "Project Civicshield/backend/server.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "Project Civicshield/frontend/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "Project Civicshield/backend/server.js"
+    },
+    {
+      "src": "/uploads/(.*)",
+      "dest": "Project Civicshield/backend/server.js"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "Project Civicshield/frontend/assets/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "Project Civicshield/frontend/$1",
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "status": 200,
+      "dest": "Project Civicshield/frontend/index.html"
+    }
+  ]
+}

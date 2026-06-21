@@ -1,0 +1,10 @@
+{
+  "name": "civicshield-workspace-root",
+  "version": "1.0.0",
+  "description": "CivicShield Workspace Root",
+  "scripts": {
+    "start": "npm start --prefix \"Project Civicshield\"",
+    "dev": "npm run dev --prefix \"Project Civicshield\"",
+    "seed": "npm run seed --prefix \"Project Civicshield\""
+  }
+}
