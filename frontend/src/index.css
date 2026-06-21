@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply font-sans antialiased; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-base-200; }
+  ::-webkit-scrollbar-thumb { @apply bg-base-300 rounded-full; }
+}
+
+@layer components {
+  .shield-gradient {
+    background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 50%, #7c3aed 100%);
+  }
+  .premium-bg {
+    background-color: #0b0f19;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.18) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, rgba(124, 58, 237, 0.12) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, rgba(15, 118, 110, 0.15) 0, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(29, 78, 216, 0.1) 0, transparent 50%);
+    background-attachment: fixed;
+  }
+  .cyber-grid {
+    position: relative;
+  }
+  .cyber-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: center center;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .glow-blob {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+    animation: float-glow 15s infinite alternate ease-in-out;
+  }
+  @keyframes float-glow {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(60px, -60px) scale(1.1); }
+    100% { transform: translate(-30px, 30px) scale(0.9); }
+  }
+  .glass-card {
+    background-color: rgba(30, 41, 59, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    @apply rounded-2xl shadow-2xl shadow-black/35 transition-all duration-300;
+  }
+  .glass-card:hover {
+    border-color: rgba(29, 78, 216, 0.35);
+    box-shadow: 0 20px 40px rgba(29, 78, 216, 0.08);
+  }
+  .glass-nav-premium {
+    background: rgba(11, 15, 25, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .stat-card {
+    @apply glass-card p-5 flex flex-col gap-1;
+  }
+  .stat-card:hover {
+    border-color: rgba(29, 78, 216, 0.3);
+  }
+  .glow-border-hover {
+    @apply transition-all duration-300;
+  }
+  .glow-border-hover:hover {
+    border-color: rgba(29, 78, 216, 0.4);
+    box-shadow: 0 0 25px rgba(29, 78, 216, 0.12);
+  }
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium
+           hover:bg-base-300 transition-all duration-200 text-base-content opacity-70;
+  }
+  .nav-link:hover {
+    @apply opacity-100;
+  }
+  .nav-link.active {
+    @apply text-primary border;
+    background-color: rgb(29 78 216 / 0.2);
+    border-color: rgb(29 78 216 / 0.3);
+  }
+  .badge-status-open      { @apply badge badge-info badge-sm; }
+  .badge-status-review    { @apply badge badge-warning badge-sm; }
+  .badge-status-resolved  { @apply badge badge-success badge-sm; }
+  .badge-status-dismissed { @apply badge badge-ghost badge-sm; }
+  .badge-status-critical  { @apply badge badge-error badge-sm; }
+  .badge-status-escalated { @apply badge badge-error badge-sm; }
+}
+
+/* Chat bubble customization */
+.chat-bubble-user { @apply bg-primary text-primary-content; }
+.chat-bubble-ai   { @apply bg-base-300 text-base-content; }
+
+/* Scrollable areas */
+.scroll-smooth { scroll-behavior: smooth; }
+
+/* Animate ping for urgent badge */
+@keyframes urgentPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .4; }
+}
+.urgent-pulse { animation: urgentPulse 1.5s infinite; }
